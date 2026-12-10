@@ -1,2 +1,2 @@
 # glassdock-plugin-store
-Official GlassDock plugin store for plugin.mandrusia.tech
+Official GlassDock plugin store for plugin.mandrusia.com
