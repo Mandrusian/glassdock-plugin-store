@@ -18,5 +18,5 @@ async function openDetails(p){detailBody.replaceChildren();detailBody.append(nod
 search.addEventListener('input',render);sort.addEventListener('change',render);
 document.getElementById('close-details').addEventListener('click',()=>details.close());
 details.addEventListener('click',e=>{if(e.target===details)details.close();});
-document.getElementById('copy-store').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('https://plugin.mandrusia.tech');e.currentTarget.textContent='Copied';}catch{e.currentTarget.textContent='Select address above';}});
+document.getElementById('copy-store').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('https://plugin.mandrusia.com');e.currentTarget.textContent='Copied';}catch{e.currentTarget.textContent='Select address above';}});
 (async()=>{try{const res=await fetch('index.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const payload=await res.json();if(!payload||!Array.isArray(payload.plugins))throw Error('Invalid catalogue');plugins=payload.plugins;document.getElementById('total-count').textContent=String(plugins.length);renderFilters();render();}catch(err){grid.replaceChildren(node('p','loading',`The catalogue could not load (${err.message}). Deploy all files together to a static web server; opening index.html from disk will not work.`));}})();
